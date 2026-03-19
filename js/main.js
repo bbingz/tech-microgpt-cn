@@ -47,5 +47,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // 初始化Softmax
     Softmax.init();
 
+    // 初始化交叉熵损失
+    Loss.init();
+
+    // 初始化反向传播
+    Backprop.init();
+
     console.log('中文微型GPT交互式解释已加载');
 });

@@ -238,7 +238,82 @@ loss = cross_entropy_loss(probs, target)  # -log(0.5) = 0.69</code></pre>
         <section id="backprop" class="section">
             <h2>6. 反向传播（Backpropagation）</h2>
             <div class="section-content">
-                <!-- 内容将在后续任务中添加 -->
+                <p>为了改进，模型需要回答："如果我把我的4,192个参数中的每一个都轻轻向上推一点，损失是上升还是下降，上升或下降多少？"反向传播通过向后遍历计算图，应用链式法则来计算这个。</p>
+                
+                <div class="interactive-demo">
+                    <h3>计算图可视化</h3>
+                    <div class="backprop-controls">
+                        <button id="bp-forward">前向传播</button>
+                        <button id="bp-backward">反向传播</button>
+                        <button id="bp-reset">重置</button>
+                    </div>
+                    
+                    <div id="computation-graph" class="computation-graph">
+                        <!-- 计算图将在这里显示 -->
+                    </div>
+                    
+                    <div class="value-table">
+                        <h4>变量状态</h4>
+                        <table id="value-table">
+                            <thead>
+                                <tr>
+                                    <th>变量</th>
+                                    <th>数据值</th>
+                                    <th>梯度</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- 变量状态将在这里显示 -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div id="backprop-explanation" class="backprop-explain">
+                        <!-- 解释将在这里显示 -->
+                    </div>
+                </div>
+                
+                <div class="explanation">
+                    <h3>Value类和反向传播代码</h3>
+                    <pre><code class="python">class Value:
+    def __init__(self, data, children=(), local_grads=()):
+        self.data = data
+        self.grad = 0
+        self._children = children
+        self._local_grads = local_grads
+
+    def __add__(self, other):
+        return Value(self.data + other.data,
+                    (self, other), (1, 1))
+
+    def __mul__(self, other):
+        return Value(self.data * other.data,
+                    (self, other), (other.data, self.data))
+
+    def backward(self):
+        # 拓扑排序
+        topo = []
+        visited = set()
+        def build_topo(v):
+            if v not in visited:
+                visited.add(v)
+                for child in v._children:
+                    build_topo(child)
+                topo.append(v)
+        build_topo(self)
+        self.grad = 1
+        for v in reversed(topo):
+            for child, lg in zip(v._children, v._local_grads):
+                child.grad += lg * v.grad
+
+# 示例：L = a * b + a，其中 a=2, b=3
+a = Value(2.0)
+b = Value(3.0)
+c = a * b  # c = 6.0
+L = c + a  # L = 8.0
+L.backward()
+# a.grad = 4.0, b.grad = 2.0</code></pre>
+                </div>
             </div>
         </section>
 
@@ -284,6 +359,7 @@ loss = cross_entropy_loss(probs, target)  # -log(0.5) = 0.69</code></pre>
     <script src="js/prediction.js"></script>
     <script src="js/softmax.js"></script>
     <script src="js/loss.js"></script>
+    <script src="js/backprop.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

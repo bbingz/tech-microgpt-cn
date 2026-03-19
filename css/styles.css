@@ -505,6 +505,66 @@ code {
     margin-bottom: 0.25rem;
 }
 
+/* 反向传播部分样式 */
+.backprop-controls {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.computation-graph {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin-bottom: 1rem;
+    overflow-x: auto;
+}
+
+.computation-graph svg {
+    display: block;
+    margin: 0 auto;
+}
+
+.value-table {
+    background: #f9f9f9;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.value-table h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.value-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.value-table th,
+.value-table td {
+    padding: 0.5rem;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+.value-table th {
+    background: var(--primary-color);
+    color: white;
+}
+
+.value-table td {
+    font-family: var(--code-font);
+}
+
+.backprop-explain {
+    background: #e8f4fd;
+    padding: 1rem;
+    border-radius: 8px;
+}
+
 /* 响应式设计 */
 @media (max-width: 768px) {
     .nav-content {
