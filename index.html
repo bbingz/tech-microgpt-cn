@@ -137,7 +137,48 @@ tokenize("张伟")  # 返回 [167, 51, 6, 167]</code></pre>
         <section id="softmax" class="section">
             <h2>4. Softmax可视化</h2>
             <div class="section-content">
-                <!-- 内容将在后续任务中添加 -->
+                <p>在每个位置，模型输出27个原始数字（logits），每个可能的下一个标记一个。这些数字可以是任何值：正数、负数、大数、小数。我们需要将它们转换为概率，这些概率必须为正数且总和为1。Softmax通过指数化每个分数并除以总数来实现这一点。</p>
+                
+                <div class="interactive-demo">
+                    <h3>Softmax演示</h3>
+                    <div class="softmax-controls">
+                        <div class="logit-inputs">
+                            <h4>调整Logits</h4>
+                            <div id="logit-sliders">
+                                <!-- Logit滑块将通过JavaScript生成 -->
+                            </div>
+                        </div>
+                        
+                        <div class="probability-display">
+                            <h4>概率分布</h4>
+                            <div id="probability-bars">
+                                <!-- 概率条将通过JavaScript生成 -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="softmax-steps">
+                        <h4>Softmax计算步骤</h4>
+                        <div id="softmax-calculation">
+                            <!-- 计算步骤将显示在这里 -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="explanation">
+                    <h3>Softmax代码</h3>
+                    <pre><code class="python">def softmax(logits):
+    # 减去最大值防止溢出
+    max_val = max(val.data for val in logits)
+    exps = [(val - max_val).exp() for val in logits]
+    total = sum(exps)
+    return [e / total for e in exps]
+
+# 示例
+logits = [1.2, 2.8, 0.5, 1.8, -0.3]
+probs = softmax(logits)
+# 结果：[0.12, 0.59, 0.06, 0.22, 0.03]</code></pre>
+                </div>
             </div>
         </section>
 
@@ -195,6 +236,7 @@ tokenize("张伟")  # 返回 [167, 51, 6, 167]</code></pre>
     <script src="js/dataset.js"></script>
     <script src="js/tokenizer.js"></script>
     <script src="js/prediction.js"></script>
+    <script src="js/softmax.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

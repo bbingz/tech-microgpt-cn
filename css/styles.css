@@ -311,6 +311,111 @@ code {
     margin-top: 1rem;
 }
 
+/* Softmax部分样式 */
+.softmax-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.logit-inputs, .probability-display {
+    background: white;
+    padding: 1rem;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+.logit-inputs h4, .probability-display h4 {
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.logit-slider {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.logit-slider label {
+    min-width: 20px;
+    font-weight: bold;
+}
+
+.logit-slider input {
+    flex: 1;
+}
+
+.logit-slider span {
+    min-width: 40px;
+    text-align: right;
+    font-family: var(--code-font);
+}
+
+.probability-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.bar-label {
+    min-width: 20px;
+    font-weight: bold;
+}
+
+.bar-container {
+    flex: 1;
+    height: 20px;
+    background: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.bar-value {
+    min-width: 50px;
+    text-align: right;
+    font-family: var(--code-font);
+}
+
+.softmax-steps {
+    background: #f9f9f9;
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.softmax-steps h4 {
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.calc-step {
+    background: white;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    border-radius: 4px;
+    border-left: 3px solid var(--primary-color);
+}
+
+.calc-step strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--primary-color);
+}
+
+.calc-step p {
+    font-family: var(--code-font);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
 /* 响应式设计 */
 @media (max-width: 768px) {
     .nav-content {
@@ -325,5 +430,9 @@ code {
     
     main {
         padding: 8rem 1rem 2rem;
+    }
+
+    .softmax-controls {
+        grid-template-columns: 1fr;
     }
 }

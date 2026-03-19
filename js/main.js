@@ -38,5 +38,14 @@ document.addEventListener('DOMContentLoaded', () => {
     // 初始化数据集
     Dataset.init();
 
+    // 初始化分词器
+    Tokenizer.init();
+
+    // 初始化预测游戏
+    Prediction.init();
+
+    // 初始化Softmax
+    Softmax.init();
+
     console.log('中文微型GPT交互式解释已加载');
 });
