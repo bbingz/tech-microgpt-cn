@@ -1172,3 +1172,32 @@ code {
         grid-template-columns: 1fr;
     }
 }
+
+/* 推理过程部分样式 */
+.temperature-controls { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.temperature-controls label { font-weight: bold; }
+.temperature-controls input { flex: 1; min-width: 200px; }
+.temperature-controls span { min-width: 40px; text-align: right; font-family: var(--code-font); font-weight: bold; }
+.inference-display { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+.probability-dist { background: white; padding: 1rem; border-radius: 8px; border: 1px solid #ddd; }
+.probability-dist h4 { color: var(--primary-color); margin-bottom: 0.5rem; }
+.prob-bar { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+.prob-bar.top { background: #e8f4fd; border-radius: 4px; padding: 0.25rem; }
+.prob-label { min-width: 30px; font-weight: bold; }
+.prob-fill-container { flex: 1; height: 16px; background: #e0e0e0; border-radius: 8px; overflow: hidden; }
+.prob-fill { height: 100%; background: var(--primary-color); transition: width 0.3s ease; }
+.prob-value { min-width: 50px; text-align: right; font-family: var(--code-font); font-size: 0.85rem; }
+.entropy-info { display: flex; justify-content: space-between; margin-top: 1rem; font-size: 0.9rem; color: #666; }
+.generation-demo { background: #f9f9f9; padding: 1rem; border-radius: 8px; }
+.generation-demo h4 { color: var(--primary-color); margin-bottom: 0.5rem; }
+.generation-controls { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+.generated-output { background: white; padding: 1rem; border-radius: 4px; margin-bottom: 1rem; min-height: 50px; }
+.name-result { font-size: 1.2rem; }
+.generation-steps { background: white; padding: 1rem; border-radius: 4px; max-height: 200px; overflow-y: auto; }
+.generation-steps h5 { color: var(--primary-color); margin-bottom: 0.5rem; }
+.step-item { font-size: 0.85rem; padding: 0.25rem 0; border-bottom: 1px solid #eee; font-family: var(--code-font); }
+.temperature-explanation { background: #e8f4fd; padding: 1rem; border-radius: 8px; }
+.temperature-explanation h4 { color: var(--primary-color); margin-bottom: 0.5rem; }
+.temperature-explanation ul { margin: 0; padding-left: 1.5rem; }
+.temperature-explanation li { margin-bottom: 0.5rem; }
+@media (max-width: 768px) { .inference-display { grid-template-columns: 1fr; } }

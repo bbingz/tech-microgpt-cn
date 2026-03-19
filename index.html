@@ -633,7 +633,73 @@ for i, p in enumerate(params):
         <section id="inference" class="section">
             <h2>11. 推理过程（Inference）</h2>
             <div class="section-content">
-                <!-- 内容将在后续任务中添加 -->
+                <p>训练完成后，推理很简单。从BOS开始，运行前向传播，得到27个概率，随机采样一个标记，将其反馈回来，重复直到模型再次输出BOS（意思是"我完成了"）或我们达到最大长度。</p>
+                
+                <div class="interactive-demo">
+                    <h3>温度采样</h3>
+                    <div class="temperature-controls">
+                        <label for="temperature-slider">温度：</label>
+                        <input type="range" id="temperature-slider" min="0.1" max="2" step="0.1" value="1">
+                        <span id="temperature-value">1.0</span>
+                    </div>
+                    
+                    <div class="inference-display">
+                        <div class="probability-dist">
+                            <h4>概率分布</h4>
+                            <div id="prob-bars">
+                                <!-- 概率条将在这里显示 -->
+                            </div>
+                            <div class="entropy-info">
+                                <span>熵：<span id="entropy-value">3.64</span></span>
+                                <span>最高概率标记：<span id="top-token">-</span></span>
+                            </div>
+                        </div>
+                        
+                        <div class="generation-demo">
+                            <h4>生成演示</h4>
+                            <div class="generation-controls">
+                                <button id="generate-btn">生成人名</button>
+                                <button id="step-generate">逐步生成</button>
+                            </div>
+                            <div id="generated-output" class="generated-output">
+                                <!-- 生成结果将在这里显示 -->
+                            </div>
+                            <div id="generation-steps" class="generation-steps">
+                                <!-- 生成步骤将在这里显示 -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="temperature-explanation">
+                        <h4>温度参数说明</h4>
+                        <ul>
+                            <li><strong>温度 → 0：</strong>总是选择最高概率的标记（贪心解码），产生最"平均"的输出</li>
+                            <li><strong>温度 = 1.0：</strong>直接从学习到的分布中采样</li>
+                            <li><strong>温度 > 1.0：</strong>增加随机性，可能产生创造性但不太连贯的输出</li>
+                            <li><strong>最佳温度：</strong>对于人名，大约0.5左右效果最好</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="explanation">
+                    <h3>推理代码</h3>
+                    <pre><code class="python">temperature = 0.5
+keys, values = [[] for _ in range(n_layer)], [...]
+token_id = BOS
+sample = []
+
+for pos_id in range(block_size):
+    logits = gpt(token_id, pos_id, keys, values)
+    probs = softmax([l / temperature for l in logits])
+    token_id = random.choices(
+        range(vocab_size),
+        weights=[p.data for p in probs])[0]
+    if token_id == BOS:
+        break
+    sample.append(uchars[token_id])
+
+print("".join(sample))</code></pre>
+                </div>
             </div>
         </section>
     </main>
@@ -649,6 +715,7 @@ for i, p in enumerate(params):
     <script src="js/attention.js"></script>
     <script src="js/gpt.js"></script>
     <script src="js/training.js"></script>
+    <script src="js/inference.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

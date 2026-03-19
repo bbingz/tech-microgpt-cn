@@ -62,5 +62,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // 初始化GPT前向传播
     GPT.init();
 
+    // 初始化训练过程
+    Training.init();
+
+    // 初始化推理过程
+    Inference.init();
+
     console.log('中文微型GPT交互式解释已加载');
 });
