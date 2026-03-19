@@ -556,7 +556,77 @@ output, weights = attention(q, k, v)</code></pre>
         <section id="training" class="section">
             <h2>10. 训练过程</h2>
             <div class="section-content">
-                <!-- 内容将在后续任务中添加 -->
+                <p>训练循环重复1000次：选择一个名字，对其进行标记化，在每个位置运行前向传播，计算每个位置的交叉熵损失，平均这些损失，反向传播以获取每个参数的梯度，并更新参数以使损失降低一点。</p>
+                
+                <div class="interactive-demo">
+                    <h3>训练演示</h3>
+                    <div class="training-controls">
+                        <label for="step-slider">训练步骤：</label>
+                        <input type="range" id="step-slider" min="0" max="100" value="0">
+                        <span id="step-value">0 / 100</span>
+                    </div>
+                    
+                    <div class="training-display">
+                        <div class="loss-chart">
+                            <h4>损失曲线</h4>
+                            <svg id="training-chart" width="500" height="200">
+                                <!-- 训练曲线将在这里绘制 -->
+                            </svg>
+                        </div>
+                        
+                        <div class="training-info">
+                            <div class="current-loss">
+                                <h4>当前损失</h4>
+                                <div id="current-loss-value" class="loss-value">3.37</div>
+                            </div>
+                            
+                            <div class="generated-names">
+                                <h4>生成的人名</h4>
+                                <div id="name-evolution">
+                                    <!-- 生成的人名将在这里显示 -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="training-step-details">
+                        <h4>当前训练步骤详情</h4>
+                        <div id="step-details">
+                            <!-- 步骤详情将在这里显示 -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="explanation">
+                    <h3>训练代码</h3>
+                    <pre><code class="python"># 选择一个文档并标记化
+doc = docs[step % len(docs)]
+tokens = [BOS] + [uchars.index(ch) for ch in doc] + [BOS]
+
+# 前向传播：预测每个下一个标记
+keys, values = [[] for _ in range(n_layer)], [...]
+losses = []
+for pos_id in range(n):
+    token_id = tokens[pos_id]
+    target_id = tokens[pos_id + 1]
+    logits = gpt(token_id, pos_id, keys, values)
+    probs = softmax(logits)
+    loss_t = -probs[target_id].log()
+    losses.append(loss_t)
+loss = (1/n) * sum(losses)
+
+# 反向传播
+loss.backward()
+
+# Adam优化器更新
+for i, p in enumerate(params):
+    m[i] = beta1 * m[i] + (1 - beta1) * p.grad
+    v[i] = beta2 * v[i] + (1 - beta2) * p.grad**2
+    m_hat = m[i] / (1 - beta1 ** (step+1))
+    v_hat = v[i] / (1 - beta2 ** (step+1))
+    p.data -= lr * m_hat / (v_hat**0.5 + eps)
+    p.grad = 0</code></pre>
+                </div>
             </div>
         </section>
 
@@ -578,6 +648,7 @@ output, weights = attention(q, k, v)</code></pre>
     <script src="js/embedding.js"></script>
     <script src="js/attention.js"></script>
     <script src="js/gpt.js"></script>
+    <script src="js/training.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
