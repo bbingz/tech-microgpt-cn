@@ -705,3 +705,157 @@ code {
         transform: rotate(90deg);
     }
 }
+
+/* 注意力机制部分样式 */
+.attention-heads {
+    margin-bottom: 1.5rem;
+}
+
+.attention-heads h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.head-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.head-btn {
+    padding: 0.5rem 1rem;
+    border: 2px solid #ddd;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.head-btn.active {
+    border-color: var(--primary-color);
+    background: var(--secondary-color);
+}
+
+.attention-matrix {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin-bottom: 1.5rem;
+}
+
+.attention-matrix h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.heatmap {
+    overflow-x: auto;
+}
+
+.matrix-container {
+    display: inline-block;
+    min-width: 100%;
+}
+
+.matrix-row {
+    display: flex;
+}
+
+.matrix-row.header {
+    font-weight: bold;
+}
+
+.matrix-cell {
+    width: 60px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ddd;
+    font-family: var(--code-font);
+    font-size: 0.8rem;
+}
+
+.matrix-cell.corner {
+    background: #f5f5f5;
+}
+
+.matrix-cell.col-header,
+.matrix-cell.row-header {
+    background: var(--secondary-color);
+    font-weight: bold;
+}
+
+.matrix-cell.data {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.matrix-cell.data:hover {
+    transform: scale(1.1);
+    z-index: 1;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.heatmap-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+}
+
+.legend-gradient {
+    width: 100px;
+    height: 15px;
+    background: linear-gradient(to right, rgba(26, 115, 232, 0), rgba(26, 115, 232, 1));
+    border-radius: 4px;
+}
+
+.mask-info {
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    background: #fff3cd;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    color: #856404;
+}
+
+.attention-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.attention-stats,
+.attention-explanation {
+    background: #f9f9f9;
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.attention-stats h4,
+.attention-explanation h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.attention-stats p {
+    margin: 0.25rem 0;
+    font-family: var(--code-font);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .attention-info {
+        grid-template-columns: 1fr;
+    }
+    
+    .matrix-cell {
+        width: 50px;
+        height: 35px;
+        font-size: 0.7rem;
+    }
+}
