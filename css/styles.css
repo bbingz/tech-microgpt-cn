@@ -859,3 +859,167 @@ code {
         font-size: 0.7rem;
     }
 }
+
+/* GPT前向传播部分样式 */
+.gpt-pipeline {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin-bottom: 1.5rem;
+}
+
+.pipeline-steps {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.pipeline-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    min-width: 80px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.pipeline-step.active {
+    border-color: var(--primary-color);
+    background: var(--secondary-color);
+}
+
+.pipeline-step.completed {
+    border-color: #28a745;
+    background: #d4edda;
+}
+
+.step-number {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-bottom: 0.25rem;
+}
+
+.pipeline-step.active .step-number {
+    background: var(--primary-color);
+    color: white;
+}
+
+.pipeline-step.completed .step-number {
+    background: #28a745;
+    color: white;
+}
+
+.step-name {
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+.pipeline-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.gpt-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.current-step-info,
+.vector-visualization {
+    background: #f9f9f9;
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.current-step-info h4,
+.vector-visualization h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.vector-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.vector-values {
+    display: flex;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+}
+
+.vector-cell {
+    width: 45px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    font-family: var(--code-font);
+    font-size: 0.75rem;
+    cursor: help;
+}
+
+.vector-cell.positive {
+    background: #d4edda;
+    color: #155724;
+}
+
+.vector-cell.negative {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.vector-cell.zero {
+    background: #e0e0e0;
+    color: #666;
+}
+
+.dimension-info {
+    background: #e8f4fd;
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.dimension-info h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.dimension-info p {
+    margin: 0.25rem 0;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .gpt-details {
+        grid-template-columns: 1fr;
+    }
+    
+    .pipeline-step {
+        min-width: 60px;
+    }
+    
+    .step-name {
+        font-size: 0.65rem;
+    }
+}

@@ -468,7 +468,88 @@ output, weights = attention(q, k, v)</code></pre>
         <section id="gpt" class="section">
             <h2>9. 完整GPT前向传播</h2>
             <div class="section-content">
-                <!-- 内容将在后续任务中添加 -->
+                <p>模型将每个标记通过以下管道：嵌入 → 归一化 → 注意力 → 残差连接 → 归一化 → MLP → 残差连接 → 投影到输出logits。MLP（多层感知器）是一个两层的前馈网络：投影到64维，应用ReLU（将负数置零），投影回16维。如果注意力是标记之间通信的方式，那么MLP就是每个位置独立思考的地方。</p>
+                
+                <div class="interactive-demo">
+                    <h3>GPT前向传播</h3>
+                    <div class="gpt-pipeline">
+                        <div id="pipeline-steps" class="pipeline-steps">
+                            <!-- 管道步骤将在这里显示 -->
+                        </div>
+                        
+                        <div class="pipeline-controls">
+                            <button id="gpt-prev">上一步</button>
+                            <span id="gpt-step">步骤 1 / 11</span>
+                            <button id="gpt-next">下一步</button>
+                        </div>
+                    </div>
+                    
+                    <div class="gpt-details">
+                        <div class="current-step-info">
+                            <h4>当前步骤</h4>
+                            <div id="step-description">
+                                <!-- 步骤描述将在这里显示 -->
+                            </div>
+                        </div>
+                        
+                        <div class="vector-visualization">
+                            <h4>向量状态</h4>
+                            <div id="vector-display">
+                                <!-- 向量可视化将在这里显示 -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dimension-info">
+                        <h4>向量维度</h4>
+                        <p>嵌入维度：16维（显示8维）</p>
+                        <p>MLP隐藏层：64维</p>
+                        <p>输出logits：27维（词汇表大小）</p>
+                    </div>
+                </div>
+                
+                <div class="explanation">
+                    <h3>GPT前向传播代码</h3>
+                    <pre><code class="python">def gpt(token_id, pos_id, keys, values):
+    # 1. 嵌入
+    tok_emb = state_dict["wte"][token_id]
+    pos_emb = state_dict["wpe"][pos_id]
+    x = [t + p for t, p in zip(tok_emb, pos_emb)]
+    
+    # 2. 归一化
+    x = rmsnorm(x)
+    
+    # 3. 注意力层
+    for li in range(n_layer):
+        x_residual = x
+        x = rmsnorm(x)
+        
+        # 计算Q、K、V
+        q = linear(x, attn_wq)
+        k = linear(x, attn_wn)
+        v = linear(x, attn_wv)
+        
+        # 多头注意力
+        for h in range(n_head):
+            attn_logits = [q_h . k_h[t] / sqrt(d) for t in range(len(k_h))]
+            attn_weights = softmax(attn_logits)
+            head_out = weighted_sum(attn_weights, v_h)
+        
+        x = linear(x_attn, attn_wo)
+        x = [a + b for a, b in zip(x, x_residual)]  # 残差连接
+        
+        # 4. MLP
+        x_residual = x
+        x = rmsnorm(x)
+        x = linear(x, mlp_fc1)
+        x = [xi.relu() for xi in x]  # ReLU激活
+        x = linear(x, mlp_fc2)
+        x = [a + b for a, b in zip(x, x_residual)]  # 残差连接
+    
+    # 5. 输出投影
+    logits = linear(x, lm_head)
+    return logits</code></pre>
+                </div>
             </div>
         </section>
 
@@ -496,6 +577,7 @@ output, weights = attention(q, k, v)</code></pre>
     <script src="js/backprop.js"></script>
     <script src="js/embedding.js"></script>
     <script src="js/attention.js"></script>
+    <script src="js/gpt.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

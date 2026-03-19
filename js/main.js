@@ -56,5 +56,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // 初始化嵌入向量
     Embedding.init();
 
+    // 初始化注意力机制
+    Attention.init();
+
+    // 初始化GPT前向传播
+    GPT.init();
+
     console.log('中文微型GPT交互式解释已加载');
 });
