@@ -53,5 +53,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // 初始化反向传播
     Backprop.init();
 
+    // 初始化嵌入向量
+    Embedding.init();
+
     console.log('中文微型GPT交互式解释已加载');
 });
