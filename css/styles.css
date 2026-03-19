@@ -141,7 +141,7 @@ code {
     margin-top: 1.5rem;
 }
 
-button {
+#load-more-names {
     background: var(--primary-color);
     color: white;
     border: none;
@@ -151,8 +151,92 @@ button {
     transition: background-color 0.3s ease;
 }
 
-button:hover {
+#load-more-names:hover {
     background: #1557b0;
+}
+
+#load-more-names:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+/* 分词器部分样式 */
+.input-group {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.input-group label {
+    font-weight: bold;
+}
+
+.input-group input {
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    min-width: 200px;
+}
+
+.tokenize-result {
+    background: #f9f9f9;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+    min-height: 100px;
+}
+
+.token-sequence {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.token-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem;
+    background: white;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+.token-char {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.token-id {
+    font-size: 0.8rem;
+    color: #666;
+    font-family: var(--code-font);
+}
+
+.token-arrow {
+    font-size: 1.5rem;
+    color: #999;
+}
+
+.vocab-info {
+    background: #f0f0f0;
+    padding: 1rem;
+    border-radius: 4px;
+    margin-top: 1rem;
+}
+
+.vocab-info h4 {
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}
+
+.vocab-info p {
+    margin: 0.25rem 0;
 }
 
 /* 响应式设计 */

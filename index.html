@@ -59,7 +59,43 @@
         <section id="tokenizer" class="section">
             <h2>2. 分词器（Tokenizer）</h2>
             <div class="section-content">
-                <!-- 内容将在后续任务中添加 -->
+                <p>神经网络处理的是数字，而不是字符。所以我们需要一种方法将文本转换为整数序列，然后再转换回来。最简单的分词器为数据集中的每个唯一字符分配一个整数。</p>
+                
+                <div class="interactive-demo">
+                    <h3>分词器演示</h3>
+                    <div class="input-group">
+                        <label for="tokenize-input">输入一个中文名字：</label>
+                        <input type="text" id="tokenize-input" placeholder="例如：张伟" maxlength="10">
+                        <button id="tokenize-btn">分词</button>
+                    </div>
+                    
+                    <div id="tokenize-result" class="tokenize-result">
+                        <!-- 分词结果将显示在这里 -->
+                    </div>
+                    
+                    <div class="vocab-info">
+                        <h4>词汇表信息</h4>
+                        <p>词汇表大小：<span id="vocab-size">0</span></p>
+                        <p>唯一字符：<span id="unique-chars">-</span></p>
+                        <p>序列长度：<span id="seq-length">0</span></p>
+                    </div>
+                </div>
+                
+                <div class="explanation">
+                    <h3>分词过程</h3>
+                    <pre><code class="python">def tokenize(text):
+    # 为每个字符分配ID
+    BOS = 26  # 序列开始标记
+    tokens = [BOS]
+    for char in text:
+        if char in uchars:
+            tokens.append(uchars.index(char))
+    tokens.append(BOS)
+    return tokens
+
+# 示例
+tokenize("张伟")  # 返回 [26, 10, 15, 26]</code></pre>
+                </div>
             </div>
         </section>
 
@@ -129,6 +165,7 @@
 
     <script src="js/utils.js"></script>
     <script src="js/dataset.js"></script>
+    <script src="js/tokenizer.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
