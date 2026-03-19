@@ -33,7 +33,26 @@
         <section id="dataset" class="section">
             <h2>1. 数据集介绍</h2>
             <div class="section-content">
-                <!-- 内容将在后续任务中添加 -->
+                <p>模型在32,000个中文人名上进行训练，每行一个名字：张伟、王芳、李娜...每个名字是一个文档。模型的任务是学习这些名字中的统计规律，并生成听起来像真实名字的新名字。</p>
+                
+                <div class="interactive-demo">
+                    <h3>示例人名</h3>
+                    <div id="name-list" class="name-grid">
+                        <!-- 人名将通过JavaScript动态加载 -->
+                    </div>
+                    <button id="load-more-names">加载更多</button>
+                </div>
+                
+                <div class="explanation">
+                    <h3>数据格式</h3>
+                    <pre><code class="python"># 每个名字是一个文档
+张伟
+王芳
+李娜
+刘洋
+陈静
+...</code></pre>
+                </div>
             </div>
         </section>
 
@@ -109,6 +128,7 @@
     </main>
 
     <script src="js/utils.js"></script>
+    <script src="js/dataset.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

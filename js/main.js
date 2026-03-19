@@ -2,7 +2,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     // 初始化代码高亮
     hljs.highlightAll();
-    
+
     // 平滑滚动
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
@@ -13,11 +13,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
-    
+
     // 导航栏高亮
     const sections = document.querySelectorAll('.section');
     const navLinks = document.querySelectorAll('#navbar a');
-    
+
     window.addEventListener('scroll', () => {
         let current = '';
         sections.forEach(section => {
@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 current = section.getAttribute('id');
             }
         });
-        
+
         navLinks.forEach(link => {
             link.classList.remove('active');
             if (link.getAttribute('href') === `#${current}`) {
@@ -34,6 +34,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
-    
+
+    // 初始化数据集
+    Dataset.init();
+
     console.log('中文微型GPT交互式解释已加载');
 });
