@@ -85,7 +85,7 @@
                     <h3>分词过程</h3>
                     <pre><code class="python">def tokenize(text):
     # 为每个字符分配ID
-    BOS = 26  # 序列开始标记
+    BOS = len(uchars)  # 序列开始标记
     tokens = [BOS]
     for char in text:
         if char in uchars:
@@ -93,8 +93,8 @@
     tokens.append(BOS)
     return tokens
 
-# 示例
-tokenize("张伟")  # 返回 [26, 10, 15, 26]</code></pre>
+# 示例（实际ID取决于数据集）
+tokenize("张伟")  # 返回 [167, 51, 6, 167]</code></pre>
                 </div>
             </div>
         </section>
