@@ -239,6 +239,78 @@ code {
     margin: 0.25rem 0;
 }
 
+/* 预测游戏部分样式 */
+.prediction-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.prediction-viz {
+    background: #f9f9f9;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+}
+
+.sequence-display {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.input-sequence, .target-sequence {
+    background: white;
+    padding: 1rem;
+    border-radius: 4px;
+}
+
+.input-sequence h4, .target-sequence h4 {
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}
+
+.token-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.token-box {
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-weight: bold;
+    text-align: center;
+    min-width: 60px;
+}
+
+.token-box.input {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.token-box.target {
+    background: #d4edda;
+    color: #155724;
+    border: 2px solid #28a745;
+}
+
+.arrow {
+    font-size: 1.5rem;
+    color: #999;
+}
+
+.prediction-explain {
+    background: #e8f4fd;
+    padding: 1rem;
+    border-radius: 4px;
+    margin-top: 1rem;
+}
+
 /* 响应式设计 */
 @media (max-width: 768px) {
     .nav-content {

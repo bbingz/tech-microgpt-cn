@@ -102,7 +102,35 @@ tokenize("张伟")  # 返回 [167, 51, 6, 167]</code></pre>
         <section id="prediction" class="section">
             <h2>3. 预测游戏（Next-token Prediction）</h2>
             <div class="section-content">
-                <!-- 内容将在后续任务中添加 -->
+                <p>核心任务：给定我们目前看到的标记，预测下一个标记是什么。我们通过序列一次一个位置地滑动窗口。在位置0，模型只看到BOS并必须预测第一个字符。在位置1，它看到BOS和第一个字符并必须预测第二个字符，依此类推。</p>
+                
+                <div class="interactive-demo">
+                    <h3>下一个标记预测</h3>
+                    <div class="prediction-controls">
+                        <button id="pred-prev">上一步</button>
+                        <span id="pred-step">1 / 5</span>
+                        <button id="pred-next">下一步</button>
+                    </div>
+                    
+                    <div id="prediction-visualization" class="prediction-viz">
+                        <!-- 预测可视化将显示在这里 -->
+                    </div>
+                    
+                    <div id="prediction-explanation" class="prediction-explain">
+                        <!-- 解释将显示在这里 -->
+                    </div>
+                </div>
+                
+                <div class="explanation">
+                    <h3>训练示例</h3>
+                    <pre><code class="python"># 对于名字"张伟"，生成5个训练示例：
+# 给定 [BOS] → 预测 "张"
+# 给定 [BOS, 张] → 预测 "伟"
+# 给定 [BOS, 张, 伟] → 预测 "BOS"
+
+# 每个步骤产生一个训练示例：
+# 左边的上下文是输入，右边的绿色标记是模型应该预测的目标</code></pre>
+                </div>
             </div>
         </section>
 
@@ -166,6 +194,7 @@ tokenize("张伟")  # 返回 [167, 51, 6, 167]</code></pre>
     <script src="js/utils.js"></script>
     <script src="js/dataset.js"></script>
     <script src="js/tokenizer.js"></script>
+    <script src="js/prediction.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
