@@ -185,7 +185,53 @@ probs = softmax(logits)
         <section id="loss" class="section">
             <h2>5. 交叉熵损失</h2>
             <div class="section-content">
-                <!-- 内容将在后续任务中添加 -->
+                <p>预测有多错误？我们需要一个单一的数字来捕捉"模型认为正确答案不太可能"的程度。如果模型对正确下一个标记分配了0.9的概率，损失就很低（0.1）。如果它分配了0.01的概率，损失就很高（4.6）。公式是 −log(p)，其中p是模型分配给正确标记的概率。这叫做交叉熵损失。</p>
+                
+                <div class="interactive-demo">
+                    <h3>交叉熵损失演示</h3>
+                    <div class="loss-slider-container">
+                        <label for="prob-slider">调整正确标记的概率：</label>
+                        <input type="range" id="prob-slider" min="0.01" max="1" step="0.01" value="0.3">
+                        <span id="prob-value">0.30</span>
+                    </div>
+                    
+                    <div class="loss-display">
+                        <div class="loss-chart">
+                            <svg id="loss-chart" width="400" height="200">
+                                <!-- 损失曲线将在这里绘制 -->
+                            </svg>
+                        </div>
+                        <div class="loss-value">
+                            <h4>当前损失值</h4>
+                            <div id="loss-number" class="loss-number">1.20</div>
+                            <p id="loss-explanation">当模型对正确答案只有30%的信心时，损失为1.20</p>
+                        </div>
+                    </div>
+                    
+                    <div class="loss-properties">
+                        <h4>损失函数的性质</h4>
+                        <ul>
+                            <li>当p=1时，损失为0（模型完全正确）</li>
+                            <li>当p接近0时，损失趋近于无穷大（惩罚置信的错误答案）</li>
+                            <li>曲线是凸的，便于优化</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="explanation">
+                    <h3>交叉熵损失代码</h3>
+                    <pre><code class="python">def cross_entropy_loss(probs, target_index):
+    # probs: 模型输出的概率分布
+    # target_index: 正确标记的索引
+    target_prob = probs[target_index]
+    loss = -math.log(target_prob)
+    return loss
+
+# 示例
+probs = [0.1, 0.2, 0.5, 0.1, 0.1]
+target = 2  # 正确答案是第三个标记
+loss = cross_entropy_loss(probs, target)  # -log(0.5) = 0.69</code></pre>
+                </div>
             </div>
         </section>
 
@@ -237,6 +283,7 @@ probs = softmax(logits)
     <script src="js/tokenizer.js"></script>
     <script src="js/prediction.js"></script>
     <script src="js/softmax.js"></script>
+    <script src="js/loss.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

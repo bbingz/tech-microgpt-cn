@@ -416,6 +416,95 @@ code {
     margin: 0;
 }
 
+/* 交叉熵损失部分样式 */
+.loss-slider-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.loss-slider-container label {
+    font-weight: bold;
+}
+
+.loss-slider-container input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.loss-slider-container span {
+    min-width: 50px;
+    text-align: right;
+    font-family: var(--code-font);
+    font-weight: bold;
+}
+
+.loss-display {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.loss-chart {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.loss-chart svg {
+    width: 100%;
+    height: auto;
+}
+
+.loss-value {
+    background: #f9f9f9;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.loss-value h4 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.loss-number {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    font-family: var(--code-font);
+    margin-bottom: 0.5rem;
+}
+
+.loss-value p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.loss-properties {
+    background: #e8f4fd;
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.loss-properties h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.loss-properties ul {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.loss-properties li {
+    margin-bottom: 0.25rem;
+}
+
 /* 响应式设计 */
 @media (max-width: 768px) {
     .nav-content {
@@ -433,6 +522,10 @@ code {
     }
 
     .softmax-controls {
+        grid-template-columns: 1fr;
+    }
+    
+    .loss-display {
         grid-template-columns: 1fr;
     }
 }
